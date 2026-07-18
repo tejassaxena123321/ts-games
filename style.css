@@ -1,0 +1,99 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#001f3f,#0047ab,#00a2ff);
+    min-height:100vh;
+    color:white;
+}
+
+header{
+    text-align:center;
+    padding:30px;
+    backdrop-filter:blur(10px);
+    background:rgba(0,0,0,0.25);
+}
+
+header h1{
+    font-size:50px;
+    margin-bottom:10px;
+    text-shadow:0 0 15px cyan;
+}
+
+header p{
+    margin-bottom:15px;
+    font-size:18px;
+}
+
+input{
+    width:320px;
+    max-width:90%;
+    padding:12px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    outline:none;
+}
+
+.games{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+    padding:40px;
+}
+
+.card{
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.2);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:25px;
+    text-align:center;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px) scale(1.03);
+    box-shadow:0 0 25px cyan;
+}
+
+.card h2{
+    margin-bottom:10px;
+}
+
+.card p{
+    margin-bottom:15px;
+}
+
+button{
+    background:#00bfff;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#0099ff;
+    transform:scale(1.08);
+}
+
+footer{
+    text-align:center;
+    padding:25px;
+    margin-top:30px;
+    background:rgba(0,0,0,0.25);
+}.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:15px;
+    margin-bottom:15px;
+}

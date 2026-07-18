@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snake Game</title>
+
+<style>
+body{
+    margin:0;
+    background:#111;
+    color:white;
+    font-family:Arial,sans-serif;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+h1{
+    margin-bottom:5px;
+}
+
+#score{
+    font-size:22px;
+    margin-bottom:15px;
+}
+
+canvas{
+    background:black;
+    border:4px solid white;
+}
+
+.buttons{
+    margin-top:20px;
+}
+
+button{
+    padding:10px 20px;
+    margin:5px;
+    font-size:18px;
+    cursor:pointer;
+    border:none;
+    border-radius:8px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🐍 Snake Game</h1>
+
+<div id="score">Score: 0</div>
+
+<canvas id="game" width="400" height="400"></canvas>
+
+<div class="buttons">
+    <button onclick="restartGame()">🔄 Restart</button>
+
+    <a href="index.html">
+        <button>🏠 Home</button>
+    </a>
+</div>
+
+<script>
+
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+
+const box=20;
+
+let snake;
+let food;
+let direction;
+let score;
+let game;
+
+function startGame(){
+
+snake=[
+{x:200,y:200}
+];
+
+food={
+x:Math.floor(Math.random()*20)*box,
+y:Math.floor(Math.random()*20)*box
+};
+
+direction="RIGHT";
+
+score=0;
+
+document.getElementById("score").innerText="Score: "+score;
+
+clearInterval(game);
+
+game=setInterval(draw,120);
+
+}
+
+document.addEventListener("keydown",changeDirection);
+
+function changeDirection(e){
+
+if(e.key==="ArrowUp" && direction!="DOWN")
+direction="UP";
+
+if(e.key==="ArrowDown" && direction!="UP")
+direction="DOWN";
+
+if(e.key==="ArrowLeft" && direction!="RIGHT")
+direction="LEFT";
+
+if(e.key==="ArrowRight" && direction!="LEFT")
+direction="RIGHT";
+
+}
+
+function draw(){
+
+ctx.fillStyle="black";
+ctx.fillRect(0,0,400,400);
+
+ctx.fillStyle="lime";
+
+for(let i=0;i<snake.length;i++){
+
+ctx.fillRect(snake[i].x,snake[i].y,box,box);
+
+}
+
+ctx.fillStyle="red";
+ctx.fillRect(food.x,food.y,box,box);
+
+let headX=snake[0].x;
+let headY=snake[0].y;
+
+if(direction==="UP") headY-=box;
+if(direction==="DOWN") headY+=box;
+if(direction==="LEFT") headX-=box;
+if(direction==="RIGHT") headX+=box;
+
+if(
+
+headX<0 ||
+
+headY<0 ||
+
+headX>=400 ||
+
+headY>=400
+
+){
+
+clearInterval(game);
+
+alert("💀 Game Over!\nYour Score: "+score);
+
+return;
+
+}
+
+if(headX===food.x && headY===food.y){
+
+score++;
+
+document.getElementById("score").innerText="Score: "+score;
+
+food={
+
+x:Math.floor(Math.random()*20)*box,
+
+y:Math.floor(Math.random()*20)*box
+
+};
+
+}else{
+
+snake.pop();
+
+}
+
+snake.unshift({
+
+x:headX,
+
+y:headY
+
+});
+
+}
+
+function restartGame(){
+
+startGame();
+
+}
+
+startGame();
+
+</script>
+
+</body>
+</html>
